@@ -58,7 +58,7 @@ not land where you expect.
 | Reorder | Drag shortcuts in the panel |
 | Remove from a group | Right-click it in the panel → **Remove from group** |
 | Open as a regular folder | Shift+double-click the group, or **Open folder** in the panel |
-| Rename / delete a group | Like any other folder on the desktop |
+| Rename / delete a group | Right-click it → **Rename** / **Delete** (a click opens the panel) |
 | Close the panel | Click outside it or press **Esc** |
 
 ## Settings
@@ -77,15 +77,25 @@ not land where you expect.
 
 ## How it works
 
-A group is a regular folder on your desktop. The mod marks it with a hidden
-`desktop.ini` file, which also stores the order of the shortcuts and points to
-the generated preview icon (a hidden `groupicon-*.ico` file in the folder).
+A group is a regular folder on your desktop. The mod adds standard Windows
+folder customizations to it:
+
+- a hidden `desktop.ini` file that marks it as a group, stores the order of
+  the shortcuts and points to the group icon,
+- a hidden `groupicon-*.ico` file with the generated preview icon,
+- the folder's read-only (or system) attribute, which Windows requires to use
+  the custom icon.
+
+They're only rewritten when a group's icon is out of date (its content, the
+theme or the settings changed).
 
 Because of that:
 
 - Groups survive restarts, Explorer crashes and mod updates.
-- If you disable or uninstall the mod, groups become ordinary folders that
-  keep their preview icon and open in File Explorer.
+- If you disable or uninstall the mod, these files stay on purpose: groups
+  become ordinary folders that keep their preview icon and shortcut order, and
+  open in File Explorer. To make a group a completely plain folder, delete its
+  `desktop.ini` and `groupicon-*.ico` files and clear its read-only attribute.
 - You can manage a group's contents in File Explorer too. The mod picks up the
   changes the next time the group is opened.
 
@@ -102,11 +112,6 @@ Because of that:
 ## Compatibility
 
 Windows 11, 64-bit (tested). Windows 10 should work, but hasn't been tested.
-
-## Testing
-
-See [TESTING.md](TESTING.md) for the manual test checklist used before each
-release.
 
 ## License
 
