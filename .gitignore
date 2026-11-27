@@ -1,0 +1,19 @@
+# Syncthing
+.stfolder
+.stfolder/
+.stignore
+.stversions/
+.syncthing.*
+~syncthing~*
+*.sync-conflict-*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editors
+.vscode/
+*.swp
+*~
